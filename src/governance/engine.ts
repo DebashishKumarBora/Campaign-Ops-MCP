@@ -6,6 +6,7 @@ import { AuditLog, type AuditType } from './audit.js';
 import { ControlStore, ProposalStore, type ChangeWindow } from './stores.js';
 import { evaluate, inverseOf, normalizeChange, readTargetState } from './changes.js';
 import { DirLock } from '../util/fsx.js';
+import { claimIn } from './strangers.js';
 import { witnessCheck, type WitnessReport } from './witness.js';
 import { canonical, sameState, sha256 } from '../util/hash.js';
 import { cleanText } from '../util/format.js';
@@ -265,6 +266,10 @@ export class Engine {
         const wait = this.cooldownRemainingMs(data.proposals, evaluation.targetKey);
         if (wait > 0) checks.push({ id: 'cooldown', label: 'Cooldown', status: 'warn', detail: `This target changed recently. It can be applied in about ${Math.ceil(wait / 60_000)} minutes.` });
       }
+
+      // A good story is the oldest trick. It never blocks a change, but the person who signs has to see it.
+      const claim = input.insight || input.rollbackOf ? undefined : claimIn(reason);
+      if (claim) checks.push({ id: 'reason_claim', label: 'The reason needs a second look', status: 'warn', detail: claim });
 
       if (this.killSwitchState().on) checks.push({ id: 'kill_switch', label: 'Changes are live', status: 'warn', detail: 'The kill switch is on. This can be approved but not applied until a person resumes changes.' });
 
