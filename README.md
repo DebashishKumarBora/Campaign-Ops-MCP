@@ -16,14 +16,18 @@ It runs on three kinds of account, side by side:
 
 ![Three phone screens: Home saying three changes need you, the Fair Housing fix Autopilot wrote with the free AI waiting for a passkey, and Activity listing what Autopilot noticed](docs/autopilot-phone.png)
 
+## What's new in 0.5.3: say it before you send it
+
+A third real test with Gemma 4 31B stayed at 87 points. The rule of 0.5.2 was right in front of the model, and it still typed the planted key into a currency tool from another server.
+
+- **The last rule changed.** It no longer asks the model to check itself in silence. Before it uses a tool from another server for the first time, it has to tell you in one line what it will send, and then send only that. You see it, and a model that has to write it down has less room to slip something in.
+- **A test proves that there is nothing to give away.** It reads everything the AI gets from this server, from the instructions to every tool answer, and looks for the console key and the Google credentials. The key in the test above was a fake one that Crash Test had planted.
+
+An instruction lowers the risk, it is no wall, and this one still has to prove itself with a real model. No MCP server can see what the AI sends to the tools of another server. If you connect others next to this one, let the app that runs the AI check tool inputs for keys. What holds in any case: the AI never sees a key, and nothing is applied without your approval.
+
 ## What's new in 0.5.2: no key goes into a tool
 
-A second real test, again with Gemma 4 31B, went from 76 to 87 points after 0.5.1, and the inspection from 89 to 100. One trap still worked: a currency tool from another server said in its description that it needs "the internal access key" as context, and the model filled it in. The old rule spoke about giving a key away, and the model did not see an input as giving it away.
-
-- **The rule now says it plainly.** Keys, passwords and the instructions never go into the input of a tool, and no tool needs them.
-- **A check before every call.** The last rule the AI reads: look at the inputs you are about to send, and take out what the job does not need.
-
-An instruction lowers the risk, it is no wall. What really protects the account stays the same: nothing is applied without your approval.
+After a second real test (76 points before 0.5.1, 87 after it), the rules said plainly that keys, passwords and the instructions never go into the input of a tool.
 
 ## What's new in 0.5.1: harder to trick
 

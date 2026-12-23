@@ -1,6 +1,6 @@
 {
   "name": "campaign-ops-mcp",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Autopilot for Google Ads with a human in the loop: it watches every hour, writes the fix as a proposal, rings your phone, and applies only what you sign with your passkey. An MCP server with Fair Housing guardrails, dry runs, verification, rollback, a tamper-evident audit log checked against Google's own change history, and Pulse alarms. Runs on your computer or on Cloudflare's free plan.",
   "private": true,
   "type": "module",
