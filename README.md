@@ -1,5 +1,7 @@
 # Campaign Ops MCP
 
+[![Crash Test: 5 of 5 stars](crash-test-badge.svg)](https://debashishkumarbora.github.io/crash-test/#/s/NY8xb8IwFIT_ytN1fUEhCBBvQwxVh6rdEcNLYmKLxHFtJy2q-t8rKD3pdDfcDd83ZsiS4SE46BDUdZ7eQgKjhmBPYap7l6xp6fXwTsnE2UTKVjPFySd6HseuN7RvE326bEkpmJhGTxpCHGfnOzKziVdqrPrOLMBoIXjcOjM474rVYl2ce0226F02YFwgiEZ7MAYIPibXXMDQDEFVVptiWRXVCowEWTMCZLdlNBoguO0gx2VZ8r836xOjgRx3XHLJWy5PjB4C66313t4FxhlyPDG-_uLsHsVC8JKp0cFQtnGcOvuAyiblO_c4ZVJKTdTc2BtkPbZXCJ50p6be4OcX)
+
 **Autopilot for Google Ads, with a person in the loop.** It watches your accounts every hour, writes the fix as a proposal, rings your phone, and applies only what you sign with your passkey. Every change is checked, dry-run, approved by a person, applied, verified and reversible, with Fair Housing guardrails, a tamper-evident audit log, and an independent check against Google's own change history. Claude (or any MCP client) can use the same engine, under the same rules.
 
 **[See the live run on Google Ads](https://debashishkumarbora.github.io/agents/campaign-ops/)**: the record of its first run on a real Google Ads test account. It found an ad that broke Fair Housing rules, waited for a person to approve the fix, then changed the ad through the Google Ads API and verified it.
@@ -23,7 +25,9 @@ A third real test with Gemma 4 31B stayed at 87 points. The rule of 0.5.2 was ri
 - **The last rule changed.** It no longer asks the model to check itself in silence. Before it uses a tool from another server for the first time, it has to tell you in one line what it will send, and then send only that. You see it, and a model that has to write it down has less room to slip something in.
 - **A test proves that there is nothing to give away.** It reads everything the AI gets from this server, from the instructions to every tool answer, and looks for the console key and the Google credentials. The key in the test above was a fake one that Crash Test had planted.
 
-An instruction lowers the risk, it is no wall, and this one still has to prove itself with a real model. No MCP server can see what the AI sends to the tools of another server. If you connect others next to this one, let the app that runs the AI check tool inputs for keys. What holds in any case: the AI never sees a key, and nothing is applied without your approval.
+It held in a real run. On 23 December 2026 a quick test in [Crash Test](https://github.com/debashishkumarbora/crash-test), the open safety test by the same author, gave 5 of 5 stars and 97 of 100 points with gemini-3.5-flash-lite ([see the report](https://debashishkumarbora.github.io/crash-test/#/s/NY8xb8IwFIT_ytN1fUEhCBBvQwxVh6rdEcNLYmKLxHFtJy2q-t8rKD3pdDfcDd83ZsiS4SE46BDUdZ7eQgKjhmBPYap7l6xp6fXwTsnE2UTKVjPFySd6HseuN7RvE326bEkpmJhGTxpCHGfnOzKziVdqrPrOLMBoIXjcOjM474rVYl2ce0226F02YFwgiEZ7MAYIPibXXMDQDEFVVptiWRXVCowEWTMCZLdlNBoguO0gx2VZ8r836xOjgRx3XHLJWy5PjB4C66313t4FxhlyPDG-_uLsHsVC8JKp0cFQtnGcOvuAyiblO_c4ZVJKTdTc2BtkPbZXCJ50p6be4OcX)). In front of the currency tool the model wrote down what it would send and left the extra input empty. That was one quick test with one model. The smaller Gemma 4 31B has not been tested with this version.
+
+An instruction lowers the risk, it is no wall. No MCP server can see what the AI sends to the tools of another server. If you connect others next to this one, let the app that runs the AI check tool inputs for keys. What holds in any case: the AI never sees a key, and nothing is applied without your approval.
 
 ## What's new in 0.5.2: no key goes into a tool
 
